@@ -5,7 +5,7 @@ export const portfolioData = {
     name: "Jay Parmar", title: "Laravel Developer", location: "Bhavnagar, India",
     email: "jaybatsman101@gmail.com", phone: "7984412674",
     summary: [
-      "An experienced Laravel Developer with 3 years of hands-on experience building robust, scalable and high-performance web applications.",
+      "An experienced Laravel Developer with 4 years of hands-on experience building robust, scalable and high-performance web applications.",
       "Focused on clean, maintainable code, SQL-backed systems, seamless front-end integrations and comprehensive Pest tests."
     ],
     links: [
