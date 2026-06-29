@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Jay Parmar — 3D Portfolio
 
-## Getting Started
+A cinematic, single-page portfolio built with Next.js App Router, TypeScript, React Three Fiber, Drei, Three.js, GSAP and Tailwind CSS.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content workflow
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All visible résumé content lives in `src/lib/portfolioData.ts`. It was generated from `Jay_Parmar_FlowCV_Resume_2026-06-28.pdf`; every section consumes that single object. `src/utils/resumeParser.ts` is the normalization boundary for replacing the current extraction step with an automated PDF parser or CMS later.
 
-## Learn More
+The résumé did not contain education, certifications or achievements, so those typed collections remain empty and the UI does not fabricate entries.
 
-To learn more about Next.js, take a look at the following resources:
+## Assets
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Generated hero: `public/assets/images/hero-workspace.png`
+- Original portrait: `public/assets/profile/profile.jpg`
+- Downloadable résumé: `public/resume/Jay_Parmar_Resume.pdf`
+- Replaceable placeholders: `public/assets/models`, `public/assets/icons`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Architecture
 
-## Deploy on Vercel
+- `src/components/canvas`: persistent WebGL world and camera rig
+- `src/components/Portfolio.tsx`: semantic story sections and interactions
+- `src/hooks`: accessibility and motion preferences
+- `src/lib`: résumé-derived content source
+- `src/utils`: ingestion and normalization boundary
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The canvas uses constrained device pixel ratio, lightweight procedural geometry and no large 3D models. Reduced-motion preferences disable scroll reveal choreography and camera parallax.
