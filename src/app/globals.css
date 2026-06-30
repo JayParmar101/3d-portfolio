@@ -4,3 +4,16 @@
 @media(max-width:800px){.nav-wrap{height:68px;padding:0 20px}.nav-wrap nav{display:none}.availability{font-size:.58rem}.hero{padding:100px 22px 70px;align-items:flex-end}.hero-image{background-position:64% center}.hero-vignette{background:linear-gradient(0deg,#05090d 2%,rgba(5,9,13,.84) 50%,rgba(5,9,13,.18))}.hero h1{font-size:clamp(4rem,23vw,7rem)}.hero-actions{flex-wrap:wrap}.scroll-cue{display:none}.story-section{padding:13vh 22px 8vh;min-height:auto}.section-heading{grid-template-columns:45px 1fr;margin-bottom:8vh}.about-grid{grid-template-columns:1fr}.portrait{max-width:380px;margin:auto}.portrait-tag{right:0}.metrics{gap:.4rem}.metrics strong{font-size:1.6rem}.skill-orbit{min-height:420px}.skill-orbit:before{width:620px}.skill-cloud span{transform:rotate(var(--angle)) translateX(180px) rotate(calc(var(--angle)*-1));font-size:.57rem;padding:8px 11px}.timeline-item{grid-template-columns:1fr;gap:1rem}.timeline-meta p{margin:.6rem 0}.project-card,.project-card:nth-child(3){grid-column:span 12}.project-visual{height:230px}.contact-card{grid-template-columns:1fr;gap:2rem}footer{gap:1rem;flex-wrap:wrap}.world{opacity:.72}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 .project-visual b{position:absolute;left:50%;top:50%;z-index:2;transform:translate(-50%,-50%);line-height:1}
+.skill-orbit{min-height:560px}
+.skill-cloud{position:absolute;left:50%;top:50%;width:min(78vw,760px);height:440px;transform:translate(-50%,-50%);pointer-events:none}
+.skill-cloud span{left:var(--skill-x);top:var(--skill-y);transform:translate(-50%,-50%)}
+.skill-cloud span:nth-child(1){--skill-x:92%;--skill-y:50%}
+.skill-cloud span:nth-child(2){--skill-x:78%;--skill-y:78%}
+.skill-cloud span:nth-child(3){--skill-x:50%;--skill-y:92%}
+.skill-cloud span:nth-child(4){--skill-x:22%;--skill-y:78%}
+.skill-cloud span:nth-child(5){--skill-x:8%;--skill-y:50%}
+.skill-cloud span:nth-child(6){--skill-x:22%;--skill-y:22%}
+.skill-cloud span:nth-child(7){--skill-x:50%;--skill-y:8%}
+.skill-cloud span:nth-child(8){--skill-x:78%;--skill-y:22%}
+.integration-row{position:relative;z-index:2;margin-top:1rem}
+@media(max-width:800px){.skill-orbit{min-height:460px}.skill-cloud{width:min(92vw,560px);height:330px}}

@@ -5,7 +5,7 @@ export const portfolioData = {
     name: "Jay Parmar", title: "Laravel Developer", location: "Bhavnagar, India",
     email: "jaybatsman101@gmail.com", phone: "7984412674",
     summary: [
-      "An experienced Laravel Developer with 4 years of hands-on experience building robust, scalable and high-performance web applications.",
+      "An experienced Laravel Developer with 4+ years of hands-on experience building robust, scalable and high-performance web applications.",
       "Focused on clean, maintainable code, SQL-backed systems, seamless front-end integrations and comprehensive Pest tests."
     ],
     links: [
@@ -22,7 +22,7 @@ export const portfolioData = {
     { name: "AAA Scholarship", period: "Aug 2024 — Present", description: "A scholarship management system connecting parents, schools and administrators in one transparent workflow.", highlights: ["Parents apply, upload documents and track application status.", "Schools verify applicants while admins manage eligibility, users and reporting."], stack: ["Laravel", "Role-based access", "Reporting"] },
     { name: "Crater Invoice", period: "Apr 2023 — Present", description: "A multi-tenant platform for expenses, payments, professional invoices and estimates.", highlights: ["Secure tenant isolation, granular permissions and managed media attachments.", "Exportable inventory reporting in PDF, Excel and CSV formats."], stack: ["Laravel", "Tenancy", "Bouncer", "Spatie Media Library", "Laravel Excel"] }
   ],
-  skills: ["PHP", "Laravel", "MySQL", "Git", "REST APIs", "Pest", "Vue", "WordPress"],
+  skills: ["PHP", "Laravel", "MySQL", "Git", "REST APIs", "Pest", "Vue.js", "WordPress"],
   integrations: ["Multi-tenant architecture", "Laravel Bouncer RBAC", "Spatie Permission", "Laravel Auditing", "Spatie Media Library", "Laravel Excel"],
   languages: ["Hindi", "English", "Gujarati"], education: [], certifications: [], achievements: []
 } as const;
