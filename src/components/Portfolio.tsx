@@ -14,6 +14,7 @@ function Heading({ index, eyebrow, title, intro }: { index: string; eyebrow: str
 }
 export function Portfolio() {
   const [active, setActive] = useState<Project | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const root = useRef<HTMLElement>(null);
   const smoother = useRef<ScrollSmoother | null>(null);
   const reduced = useReducedMotion();
@@ -21,13 +22,15 @@ export function Portfolio() {
   useEffect(() => {
     if (!root.current) return;
     gsap.registerPlugin(ScrollTrigger, ScrollSmoother, ScrollToPlugin);
-    smoother.current = ScrollSmoother.create({
-      wrapper: "#smooth-wrapper",
-      content: "#smooth-content",
-      smooth: reduced ? 0.4 : 1.25,
-      effects: !reduced,
-      smoothTouch: reduced ? 0.05 : 0.12,
-    });
+    const useNativeScroll = window.matchMedia("(max-width: 800px), (pointer: coarse)").matches;
+    if (!useNativeScroll) {
+      smoother.current = ScrollSmoother.create({
+        wrapper: "#smooth-wrapper",
+        content: "#smooth-content",
+        smooth: reduced ? 0.4 : 1.25,
+        effects: !reduced,
+      });
+    }
     const context = gsap.context(() => {
       if (reduced) return;
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => gsap.fromTo(element, { opacity: 0, y: 56 }, { opacity: 1, y: 0, duration: .9, ease: "power3.out", scrollTrigger: { trigger: element, start: "top 86%" } }));
@@ -40,6 +43,7 @@ export function Portfolio() {
   }, [reduced]);
   const scrollToSection = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     event.preventDefault();
+    setMenuOpen(false);
     const target = document.getElementById(id);
     if (!target) return;
     history.replaceState(null, "", "#" + id);
@@ -51,7 +55,7 @@ export function Portfolio() {
     });
   };
   return <>
-    <header className="nav-wrap"><a className="brand" href="#top" aria-label="Back to top" onClick={(event) => scrollToSection(event, "top")}>JP<span>.</span></a><nav aria-label="Primary navigation">{nav.map((item) => <a href={"#" + item} key={item} onClick={(event) => scrollToSection(event, item)}>{item}</a>)}</nav><a className="availability" href={"mailto:" + data.person.email}><i /> Available to connect</a></header>
+    <header className="nav-wrap"><a className="brand" href="#top" aria-label="Back to top" onClick={(event) => scrollToSection(event, "top")}>JP<span>.</span></a><nav className={menuOpen ? "is-open" : ""} aria-label="Primary navigation">{nav.map((item) => <a href={"#" + item} key={item} onClick={(event) => scrollToSection(event, item)}>{item}</a>)}</nav><a className="availability" href={"mailto:" + data.person.email}><i /> Available to connect</a><button className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}><span /><span /></button></header>
     <div id="smooth-wrapper">
     <main id="smooth-content" ref={root}>
       <section className="hero" id="top" aria-labelledby="hero-title"><div className="hero-image" style={{ backgroundImage: `url("${assetBase}/assets/images/hero-workspace.png")` }} /><div className="hero-vignette" /><div className="hero-content"><p className="eyebrow"><span /> Building thoughtful systems since 2022</p><h1 id="hero-title"><span>Jay</span> Parmar</h1><p className="hero-role">{data.person.title} <b>/</b> API architect <b>/</b> Product builder</p><p className="hero-copy">I turn complex business workflows into fast, dependable digital products.</p><div className="hero-actions"><a className="button primary" href="#about" onClick={(event) => scrollToSection(event, "about")}>View my journey <span>↘</span></a><a className="button ghost" href="resume/Jay_Parmar_Resume.pdf" target="_blank">Résumé <span>↗</span></a></div></div><div className="scroll-cue"><span>Scroll to explore</span><i /></div></section>

@@ -5,6 +5,7 @@ const basePath = isGitHubPages ? "/3d-portfolio" : "";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
+  devIndicators: false,
   output: "export",
   trailingSlash: true,
   basePath,
